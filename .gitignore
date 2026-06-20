@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+
+# SQLite database files (regenerated/seeded on first run)
+server/data/*.db
+server/data/*.db-journal
+server/data/*.db-wal
+server/data/*.db-shm
+
+# Logs & env
+*.log
+.env
+.env.local
+.DS_Store

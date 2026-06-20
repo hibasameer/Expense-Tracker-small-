@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>💰 Expense Tracker</h1>
+
+    <!-- Summary card: shows balance, income, and expense totals -->
+    <section class="summary">
+      <div class="summary-balance">
+        <span class="label">Balance</span>
+        <span id="balance" class="amount">$0.00</span>
+      </div>
+      <div class="summary-split">
+        <div class="summary-item income">
+          <span class="label">Income</span>
+          <span id="income" class="amount">$0.00</span>
+        </div>
+        <div class="summary-item expense">
+          <span class="label">Expense</span>
+          <span id="expense" class="amount">$0.00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form: how the user adds a new transaction -->
+    <form id="transaction-form" class="form">
+      <h2>Add transaction</h2>
+
+      <label for="description">Description</label>
+      <input
+        type="text"
+        id="description"
+        placeholder="e.g. Groceries, Paycheck"
+        required
+      />
+
+      <label for="amount">
+        Amount
+        <small>(use a negative number for an expense, e.g. -25.50)</small>
+      </label>
+      <input
+        type="number"
+        id="amount"
+        step="0.01"
+        placeholder="e.g. -25.50 or 1500"
+        required
+      />
+
+      <label for="category">Category</label>
+      <select id="category">
+        <option value="General">General</option>
+        <option value="Food">Food</option>
+        <option value="Transport">Transport</option>
+        <option value="Bills">Bills</option>
+        <option value="Salary">Salary</option>
+        <option value="Fun">Fun</option>
+      </select>
+
+      <button type="submit">Add transaction</button>
+    </form>
+
+    <!-- History: the list of all transactions, with a category filter -->
+    <section class="history">
+      <div class="history-header">
+        <h2>History</h2>
+        <select id="filter" aria-label="Filter by category">
+          <option value="All">All categories</option>
+          <option value="General">General</option>
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Bills">Bills</option>
+          <option value="Salary">Salary</option>
+          <option value="Fun">Fun</option>
+        </select>
+      </div>
+
+      <ul id="transaction-list" class="list"></ul>
+      <p id="empty-state" class="empty">No transactions yet. Add one above! 👆</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
